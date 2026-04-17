@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.course.mapper.CourseMapper">
+    <select id="listCourse" resultType="com.course.entity.dto.CourseDTO">
+        select c.course_name as courseName,
+               c.intro,
+               t.teacher_name as teacherName
+        from course c
+                 left join teacher t on c.teacher_id = t.id
+    </select>
+</mapper>
